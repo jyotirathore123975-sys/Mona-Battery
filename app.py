@@ -35,7 +35,7 @@ def home():
     </style></head><body>
     <div class="top"><div style="display:flex;gap:10px;align-items:center"><div class="logo">M</div>
     <div><div class="name">MONA</div><div class="small">BATTERY AND ELECTRICAL WORKS<br>Bhimpur 📍</div></div></div>
-    <a class="calltop" href="tel:9524460357">📞 Call Now</a></div>
+    <a class="calltop" href="tel:9424460357">📞 Call Now</a></div>
 
     <div class="hero"><div class="tag">— BHIMPUR'S TRUSTED POWER EXPERTS —</div>
     <h1>Power You<br>Can <i>Trust.</i></h1>
