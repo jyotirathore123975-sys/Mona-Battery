@@ -46,8 +46,8 @@ def home():
 
     <div class="sec"><div class="tag" style="text-align:left">OUR SERVICES</div><h2>What We Do</h2>
     <div class="grid">
-    <div class="card"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80"><div><b>Battery Charging</b><p>Fast, safe & reliable charging for all types of batteries.</p><a href="https://wa.me/919524460357">Learn More &gt;</a></div></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80"><div><b>Inverter Repair</b><p>Expert repair & maintenance for all brands.</p><a href="https://wa.me/919524460357">Learn More &gt;</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80"><div><b>Battery Charging</b><p>Fast, safe & reliable charging for all types of batteries.</p><a href="https://wa.me/919424460357">Learn More &gt;</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80"><div><b>Inverter Repair</b><p>Expert repair & maintenance for all brands.</p><a href="https://wa.me/919424460357">Learn More &gt;</a></div></div>
     </div></div>
 
     <div class="sec" style="text-align:center"><div class="tag">WE DEAL IN</div><h2>Top Battery Brands</h2>
