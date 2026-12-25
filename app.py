@@ -40,8 +40,8 @@ def home():
     <div class="hero"><div class="tag">— BHIMPUR'S TRUSTED POWER EXPERTS —</div>
     <h1>Power You<br>Can <i>Trust.</i></h1>
     <p>Batteries, Charging & Inverter Repair —<br>Reliable Power for Home, Vehicle & Business.</p>
-    <div class="btns"><a class="btn gold" href="tel:9524460357">📞 Call Now</a>
-    <a class="btn green" href="https://wa.me/919524460357">WhatsApp</a></div>
+    <div class="btns"><a class="btn gold" href="tel:9424460357">📞 Call Now</a>
+    <a class="btn green" href="https://wa.me/919424460357">WhatsApp</a></div>
     <div class="trust"><span>🛡️ Genuine Products</span><span>⏱️ Quick Service</span><span>🏅 Expert Technicians</span></div></div>
 
     <div class="sec"><div class="tag" style="text-align:left">OUR SERVICES</div><h2>What We Do</h2>
