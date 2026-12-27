@@ -1,45 +1,47 @@
-
 from flask import Flask, request, session, redirect
 app = Flask(__name__)
 app.secret_key = "mona123"
 users = {}
 
 CSS = """<style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#06102a;color:#fff}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:#050d24;position:sticky;top:0;z-index:5}
-.logo{font-weight:900;font-size:21px}.logo span,h1 span,h2 span{color:#facc15}
-.navbtn{background:#facc15;color:#000;padding:10px 16px;border-radius:25px;text-decoration:none;font-weight:900}
-.hero{text-align:center;padding:42px 20px 30px;background:radial-gradient(circle at 50% 0%,#1e40af,#06102a 70%)}
-.badge{display:inline-block;background:#0b1e4b;border:1px solid #facc15;color:#facc15;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:bold}
-h1{font-size:47px;line-height:1.05;margin:18px 0 10px}
-.hero p,.card p{color:#c7d2fe;line-height:1.6}
-.batterybox{width:210px;height:210px;margin:22px auto;border-radius:50%;background:radial-gradient(circle,#1d4ed8,#0a1a42);border:2px solid #facc15;display:flex;align-items:center;justify-content:center;font-size:115px;box-shadow:0 0 55px rgba(250,204,21,.45)}
-.btn{display:inline-block;background:#22c55e;color:#fff;padding:16px 26px;border-radius:30px;text-decoration:none;font-weight:900;margin:6px;box-shadow:0 10px 25px rgba(34,197,94,.35)}
-.yellow{background:#facc15;color:#000;box-shadow:0 10px 25px rgba(250,204,21,.3)}
-.section{padding:28px 16px;text-align:center}h2{font-size:32px}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#050505;color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;padding:17px 18px;background:#000;border-bottom:1px solid #8a6d1f;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}
+.gold{background:linear-gradient(90deg,#b8860b,#f6d365,#fff2b0,#c99a1b);-webkit-background-clip:text;color:transparent}
+.navbtn,.learn{background:linear-gradient(135deg,#f6d365,#b8860b);color:#000;padding:10px 16px;border-radius:25px;text-decoration:none;font-weight:900;display:inline-block}
+.hero{text-align:center;padding:48px 20px 35px;background:radial-gradient(circle at 50% 0%,#3a2c07,#050505 70%)}
+.badge{display:inline-block;border:1px solid #c99a1b;color:#f6d365;padding:8px 16px;border-radius:25px;font-size:12px;letter-spacing:2px;font-weight:bold}
+h1{font-size:48px;line-height:1.05;margin:18px 0 10px}
+.hero p,.card p{color:#d6cdb2;line-height:1.65}
+.ring{width:210px;height:210px;margin:24px auto;border-radius:50%;border:2px solid #c99a1b;background:radial-gradient(circle,#241b05,#000);display:flex;align-items:center;justify-content:center;font-size:110px;box-shadow:0 0 60px rgba(201,154,27,.55)}
+.btn{display:inline-block;background:#22c55e;color:#fff;padding:16px 26px;border-radius:30px;text-decoration:none;font-weight:900;margin:6px}
+.goldbtn{background:linear-gradient(135deg,#f6d365,#b8860b);color:#000}
+.section{padding:32px 16px;text-align:center}h2{font-size:34px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1000px;margin:20px auto}
-.card{background:linear-gradient(145deg,#12265c,#0a1738);border:1px solid #2b4a96;padding:26px 22px;border-radius:24px;text-align:left}
-.icon{font-size:46px}.learn{background:#facc15;color:#000;padding:11px 18px;border-radius:25px;text-decoration:none;font-weight:900;display:inline-block}
-.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:800px;margin:auto}
-.stat{background:#0c1d47;border:1px solid #2b4a96;padding:18px;border-radius:18px;width:30%;min-width:100px}
-.stat b{color:#facc15;font-size:22px;display:block}
-footer{background:#030819;padding:28px;text-align:center;color:#94a3b8;line-height:1.8}
-.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0%,#1e40af,#06102a 72%)}
-.box{width:100%;max-width:420px;background:linear-gradient(160deg,#0d2154,#081636);border:1px solid #35579c;padding:34px 26px;border-radius:30px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.55)}
-.box h1{font-size:37px;margin:10px 0}
-.loginbattery{width:120px;height:120px;margin:16px auto;border-radius:50%;background:radial-gradient(circle,#1d4ed8,#0a1a42);border:2px solid #facc15;display:flex;align-items:center;justify-content:center;font-size:65px;box-shadow:0 0 40px rgba(250,204,21,.45)}
-input{width:100%;padding:16px;margin:8px 0;border-radius:14px;border:1px solid #35579c;background:#06102a;color:#fff;font-size:16px}
-button{width:100%;padding:16px;background:#facc15;border:none;border-radius:14px;font-weight:900;font-size:17px;margin-top:10px}
-a{color:#facc15;font-weight:bold}
+.card{background:linear-gradient(160deg,#171204,#090909);border:1px solid #8a6d1f;padding:27px 22px;border-radius:24px;text-align:left}
+.icon{font-size:45px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:820px;margin:auto}
+.stat{background:#0d0a03;border:1px solid #8a6d1f;padding:18px;border-radius:18px;width:30%;min-width:100px}
+.stat b{color:#f6d365;font-size:22px;display:block}
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;max-width:900px;margin:20px auto}
+.brand{background:#0d0a03;border:1px solid #8a6d1f;color:#f6d365;padding:23px 8px;border-radius:18px;font-weight:900;font-size:19px}
+.help{margin:18px;background:linear-gradient(135deg,#f6d365,#b8860b);color:#000;padding:34px 20px;border-radius:28px;text-align:center}
+footer{background:#000;border-top:1px solid #8a6d1f;padding:27px;text-align:center;color:#aaa;line-height:1.8}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0%,#3a2c07,#050505 72%)}
+.box{width:100%;max-width:420px;background:linear-gradient(160deg,#171204,#050505);border:1px solid #c99a1b;padding:34px 26px;border-radius:30px;text-align:center;box-shadow:0 0 55px rgba(201,154,27,.35)}
+.box h1{font-size:37px;letter-spacing:2px}
+.smallring{width:125px;height:125px;margin:17px auto;border-radius:50%;border:2px solid #c99a1b;background:radial-gradient(circle,#241b05,#000);display:flex;align-items:center;justify-content:center;font-size:68px;box-shadow:0 0 42px rgba(201,154,27,.5)}
+input{width:100%;padding:16px;margin:8px 0;border-radius:14px;border:1px solid #8a6d1f;background:#000;color:#fff;font-size:16px}
+button{width:100%;padding:16px;background:linear-gradient(135deg,#f6d365,#b8860b);border:none;border-radius:14px;font-weight:900;font-size:17px;margin-top:10px}
+a{color:#f6d365;font-weight:bold}
 .float{position:fixed;right:16px;bottom:16px;background:#22c55e;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:5}
 </style>"""
 
 def login_page(msg=""):
     return CSS + f"""<div class="wrap"><div class="box">
-    <div class="badge">⚡ WELCOME TO MONA BATTERY</div>
-    <div class="loginbattery">🔋</div>
-    <h1>MONA <span>BATTERY</span></h1>
-    <p style="color:#c7d2fe">Power Kabhi Band Nahi Hoga<br>Login karo aur website kholo</p>
+    <div class="badge">⚡ WELCOME</div><div class="smallring">🔋</div>
+    <h1 class="gold">MONA BATTERY</h1>
+    <p style="color:#d6cdb2">Power You Can Trust<br>Login karo aur website kholo</p>
     <p style="color:#f87171">{msg}</p>
     <form method="post" action="/login">
     <input name="mobile" placeholder="📱 Mobile Number" required>
@@ -55,20 +57,21 @@ def home():
         return redirect("/login")
     name = users.get(session["mobile"], {}).get("name", "Customer")
     return CSS + f"""
-    <nav><div class="logo">🔋 MONA <span>BATTERY</span></div>
+    <nav><div class="logo gold">MONA BATTERY</div>
     <div>Namaste, <b>{name}</b> <a class="navbtn" href="/logout">Logout</a></div></nav>
-    <div class="hero"><div class="badge">⚡ Trusted Battery & Inverter Service</div>
-    <h1>Power Kabhi<br><span>Band Nahi Hoga</span></h1>
-    <p>Car, Bike aur Inverter Battery ki charging, repair aur service.<br>Fast kaam, sahi daam, bharosa pakka.</p>
-    <div class="batterybox">🔋</div>
-    <a class="btn" href="https://wa.me/919424460357?text=Mujhe%20service%20chahiye">💬 WhatsApp Karo</a>
-    <a class="btn yellow" href="tel:+919424460357">📞 Call Karo</a></div>
+
+    <div class="hero"><div class="badge">BATTERY • INVERTER • SERVICE</div>
+    <h1>Power You<br><span class="gold">Can Trust.</span></h1>
+    <p>Car, Bike aur Inverter ke liye sahi battery, sahi service aur sahi daam.</p>
+    <div class="ring">🔋</div>
+    <a class="btn goldbtn" href="tel:+919424460357">📞 Call Karo</a>
+    <a class="btn" href="https://wa.me/919424460357?text=Mujhe%20service%20chahiye">💬 WhatsApp Karo</a></div>
 
     <div class="section"><div class="stats">
     <div class="stat"><b>Fast</b>Service</div><div class="stat"><b>Sahi</b>Daam</div><div class="stat"><b>100%</b>Bharosa</div>
     </div></div>
 
-    <div class="section"><h2>Hamari <span>Services</span></h2><div class="grid">
+    <div class="section"><div class="badge">OUR SERVICES</div><h2>What <span class="gold">We Do</span></h2><div class="grid">
     <div class="card"><div class="icon">🔋</div><h3>Battery Charging</h3><p>Car, Bike aur Inverter battery ki proper charging aur checking.</p>
     <a class="learn" href="https://wa.me/919424460357?text=Mujhe%20Battery%20Charging%20karwani%20hai">Learn More →</a></div>
     <div class="card"><div class="icon">⚡</div><h3>Inverter Repair</h3><p>Inverter band hai ya backup nahi de raha? Repair yahi hogi.</p>
@@ -77,12 +80,14 @@ def home():
     <a class="learn" href="https://wa.me/919424460357?text=Mujhe%20Battery%20ke%20baare%20me%20puchna%20hai">Learn More →</a></div>
     </div></div>
 
-    <div class="section"><h2>Humse Hi <span>Kyun?</span></h2><div class="grid">
-    <div class="card"><div class="icon">✅</div><h3>Pehle Checking</h3><p>Pehle problem check hogi, fir hi paisa lagega.</p></div>
-    <div class="card"><div class="icon">🛠️</div><h3>Expert Kaam</h3><p>Battery aur inverter ka kaam experience ke saath.</p></div>
-    <div class="card"><div class="icon">💬</div><h3>Ek Tap Order</h3><p>WhatsApp dabao, seedha baat ho jayegi.</p></div>
-    </div></div>
-    <footer><b style="color:#fff">MONA BATTERY</b><br>📞 9424460357<br>Subah se Raat tak Service</footer>
+    <div class="section"><div class="badge">TRUSTED BRANDS</div><h2>Brand Jo <span class="gold">Bharosa Hai</span></h2>
+    <div class="brands"><div class="brand">EXIDE</div><div class="brand">AMARON</div><div class="brand">LUMINOUS</div><div class="brand">MICROTEK</div></div></div>
+
+    <div class="help"><h2>Need Power Help?</h2><p><b>Battery down hai ya inverter band hai? Abhi baat karo.</b></p>
+    <a class="btn" style="background:#000" href="tel:+919424460357">📞 9424460357</a>
+    <a class="btn" href="https://wa.me/919424460357">💬 WhatsApp Karo</a></div>
+
+    <footer><b class="gold">MONA BATTERY</b><br>Power You Can Trust<br>📞 9424460357</footer>
     <a class="float" href="https://wa.me/919424460357">💬</a>"""
 
 @app.route("/login", methods=["GET","POST"])
@@ -107,8 +112,8 @@ def register():
             session["mobile"] = m
             return redirect("/")
     return CSS + f"""<div class="wrap"><div class="box">
-    <div class="badge">⚡ MONA BATTERY</div><div class="loginbattery">🔋</div>
-    <h1>Register <span>Karo</span></h1><p style="color:#f87171">{msg}</p>
+    <div class="badge">MONA BATTERY</div><div class="smallring">🔋</div>
+    <h1 class="gold">Register Karo</h1><p style="color:#f87171">{msg}</p>
     <form method="post"><input name="name" placeholder="👤 Apna Naam" required>
     <input name="mobile" placeholder="📱 Mobile Number" required>
     <input name="password" type="password" placeholder="🔒 Password Banao" required>
