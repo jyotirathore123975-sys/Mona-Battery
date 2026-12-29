@@ -3,7 +3,8 @@ app = Flask(__name__)
 users = {}
 
 CSS = """<style>
-*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:Arial;padding-bottom:76px}
+*{box-sizing:border-box}html{background:#000}
+body{max-width:520px;margin:0 auto;background:#050505;color:#fff;font-family:Arial;padding-bottom:76px;border-left:1px solid #2a2a2a;border-right:1px solid #2a2a2a;box-shadow:0 0 45px rgba(212,160,23,.18)}
 nav{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;background:#000;border-bottom:1px solid #2a2a2a;position:sticky;top:0;z-index:5}
 .brand{display:flex;gap:12px;align-items:center}
 .m{width:58px;height:58px;border:2px solid #d4a017;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Georgia;font-size:29px;color:#f6d365;flex:none}
@@ -39,7 +40,7 @@ h2 span{color:#e8c766}
 .help p{color:#222;line-height:1.6}.black{background:#000;color:#fff}.green{background:#16a34a;color:#fff}
 .hbtn{display:inline-block;padding:16px 24px;border-radius:28px;text-decoration:none;font-weight:900;margin:6px}
 footer{color:#999;text-align:center;padding:28px;line-height:1.8}
-.bottom{position:fixed;left:0;right:0;bottom:0;background:#0b0b0b;border-top:1px solid #2c2c2c;display:flex;justify-content:space-around;padding:15px 4px;z-index:6}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:520px;bottom:0;background:#0b0b0b;border-top:1px solid #2c2c2c;display:flex;justify-content:space-around;padding:15px 4px;z-index:6}
 .bottom a{color:#ddd;text-decoration:none;font-size:15px}.bottom a:first-child{color:#f6d365}
 .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0%,#4a3808,#050505 70%)}
 .box{width:100%;max-width:400px;background:#0d0d0d;border:1px solid #d4a017;padding:34px 25px;border-radius:26px;text-align:center}
