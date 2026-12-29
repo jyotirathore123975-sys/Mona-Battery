@@ -16,7 +16,8 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:15px 1
 h1{font-family:Georgia;font-size:56px;line-height:1.08;margin:20px 0 16px;font-weight:500}
 h1 i{color:#e8c766}
 .hero p{color:#e5e5e5;font-size:19px;line-height:1.55}
-.smalllogin{float:right;border:1px solid #6b5410;background:#171204;color:#f6d365;padding:11px 17px;border-radius:13px;text-decoration:none;font-weight:bold;font-family:Arial;font-size:15px;margin-top:28px}
+.smallbtn{float:right;clear:right;border:1px solid #6b5410;background:#171204;color:#f6d365;padding:11px 17px;border-radius:13px;text-decoration:none;font-weight:bold;font-family:Arial;font-size:15px;margin-top:10px;min-width:118px;text-align:center}
+.firstbtn{margin-top:28px}
 .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;clear:both}
 .btn{padding:19px 10px;border-radius:16px;text-decoration:none;font-weight:900;font-size:19px;text-align:center}
 .gold{background:linear-gradient(135deg,#f6d365,#d4a017);color:#000}
@@ -57,7 +58,8 @@ def home():
     <a class="calltop" href="tel:+919424460357">📞 Call Now</a></nav>
 
     <div class="hero" id="home"><div class="tag">— BHIMPUR'S TRUSTED POWER EXPERTS —</div>
-    <a class="smalllogin" href="/login">👤 Login</a>
+    <a class="smallbtn firstbtn" href="/login">👤 Login</a>
+    <a class="smallbtn" href="https://www.google.com/maps/search/?api=1&query=MONA+Battery+Bhimpur" target="_blank">📍 Location</a>
     <h1>Power You<br>Can <i>Trust.</i></h1>
     <p>Batteries, Charging &amp; Inverter Repair —<br>Reliable Power for Home, Vehicle &amp; Business.</p>
     <div class="btnrow">
