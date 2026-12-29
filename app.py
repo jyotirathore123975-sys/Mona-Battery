@@ -1,6 +1,6 @@
-  from flask import Flask
+   flask import Flask
 app = Flask(__mona123__)
-@app.route('/')
+@app.route('/')from
 def home():
     return '''
     <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
