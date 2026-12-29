@@ -1,62 +1,80 @@
-   flask import Flask
-app = Flask(__mona123__)
-@app.route('/')from
+from flask import Flask
+app = Flask(__name__)
+
+@app.route("/")
 def home():
-    return '''
-    <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-    *{box-sizing:border-box}body{font-family:Poppins;margin:0;background:#070605;color:#fff;padding-bottom:70px}
-    .top{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid #2c2410}
-    .logo{width:46px;height:46px;border:1.5px solid #d4af37;border-radius:50%;color:#d4af37;display:flex;align-items:center;justify-content:center;font-family:serif;font-size:22px}
-    .name{color:#e8c766;font-family:'Playfair Display';font-size:24px;line-height:1}
-    .small{font-size:9px;letter-spacing:1px;color:#ddd}
-    .calltop{background:#2a210c;color:#e8c766;border:1px solid #574a1c;padding:9px 13px;border-radius:9px;text-decoration:none;font-size:13px}
-    .hero{padding:26px 18px;background:radial-gradient(circle at 85% 30%,#4a3605,#070605 55%)}
-    .tag{color:#c9a84c;font-size:10px;letter-spacing:2px;text-align:center}
-    h1{font-family:'Playfair Display';font-size:42px;line-height:1.1;margin:14px 0}
-    h1 i{color:#e8c766}.hero p{color:#ccc;font-size:14px;line-height:1.6}
-    .btns{display:flex;gap:10px;margin:20px 0}.btn{flex:1;text-align:center;padding:14px;border-radius:11px;text-decoration:none;font-weight:600}
-    .gold{background:linear-gradient(#f0d07a,#c49a35);color:#000}.green{border:1px solid #25D366;color:#fff}
-    .trust{display:flex;justify-content:space-between;font-size:11px;color:#ddd;border-top:1px solid #2c2410;padding-top:16px}
-    .sec{padding:22px 16px}h2{font-family:'Playfair Display';font-size:28px;margin:4px 0 16px}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .card{border:1px solid #574a1c;border-radius:16px;overflow:hidden;background:#100e09}
-    .card img{width:100%;height:110px;object-fit:cover}.card div{padding:13px}
-    .card b{font-family:'Playfair Display'}.card p{color:#aaa;font-size:12px;line-height:1.5}
-    .card a{color:#e8c766;text-decoration:none;font-size:13px}
-    .brands{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
-    .brand{background:#f5f5f5;color:#111;text-align:center;padding:18px 4px;border-radius:11px;font-weight:bold}
-    .brand span{color:#c00}.also{text-align:center;color:#aaa;font-size:12px}
-    .help{margin:16px;background:linear-gradient(90deg,#e8c766,#b8912a);color:#000;border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center}
-    .help a{background:#000;color:#fff;padding:11px 16px;border-radius:25px;text-decoration:none}
-    .nav{position:fixed;bottom:0;left:0;right:0;background:#0a0906;border-top:1px solid #2c2410;display:flex;justify-content:space-around;padding:13px;font-size:12px;color:#ccc}
-    .nav b{color:#e8c766}
-    </style></head><body>
-    <div class="top"><div style="display:flex;gap:10px;align-items:center"><div class="logo">M</div>
-    <div><div class="name">MONA</div><div class="small">BATTERY AND ELECTRICAL WORKS<br>Bhimpur 📍</div></div></div>
-    <a class="calltop" href="tel:9424460357">📞 Call Now</a></div>
+    return """<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONA BATTERY</title><style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#f8f6f0;color:#111}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;background:#0b0b0b;color:#fff;position:sticky;top:0}
+.logo{font-size:27px;font-weight:900;letter-spacing:5px}.logo span{color:#d4a017}
+.call{background:#d4a017;color:#000;padding:11px 18px;border-radius:25px;text-decoration:none;font-weight:900}
+.hero{max-width:1100px;margin:auto;padding:55px 22px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media(max-width:720px){.hero{grid-template-columns:1fr;text-align:center}}
+.tag{display:inline-block;background:#111;color:#f6d365;padding:8px 15px;border-radius:20px;font-size:12px;letter-spacing:2px;font-weight:bold}
+h1{font-size:56px;line-height:1.02;margin:18px 0 12px}h1 span{color:#d4a017}
+p{color:#555;line-height:1.65;font-size:17px}
+.btn{display:inline-block;padding:16px 27px;border-radius:30px;text-decoration:none;font-weight:900;margin:7px 7px 7px 0}
+.black{background:#111;color:#fff}.green{background:#16a34a;color:#fff}
+.batterybox{background:linear-gradient(160deg,#222,#000);border:1px solid #d4a017;border-radius:32px;padding:42px 25px;text-align:center;color:#fff;box-shadow:0 25px 50px rgba(0,0,0,.28)}
+.battery{width:200px;height:120px;margin:20px auto;background:linear-gradient(145deg,#333,#050505);border:2px solid #d4a017;border-radius:16px;position:relative;display:flex;align-items:center;justify-content:center}
+.battery:before,.battery:after{content:"";position:absolute;top:-18px;width:36px;height:18px;background:#d4a017;border-radius:5px 5px 0 0}
+.battery:before{left:30px}.battery:after{right:30px}
+.battery b{color:#f6d365;font-size:28px;letter-spacing:2px}
+.batterybox small{color:#e7d9ae;letter-spacing:3px}
+.section{max-width:1100px;margin:auto;padding:40px 20px;text-align:center}
+h2{font-size:39px;margin:13px 0}h2 span{color:#d4a017}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:23px}
+.card{background:#fff;border:1px solid #e7ddc4;border-top:5px solid #d4a017;padding:31px 25px;border-radius:24px;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.07)}
+.card h3{font-size:24px;margin:11px 0}.num{color:#d4a017;font-weight:900;letter-spacing:2px}
+.learn{background:#111;color:#f6d365;padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:900;display:inline-block}
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:23px}
+.brand{background:#fff;border:1px solid #e7ddc4;padding:29px 8px;border-radius:18px;font-weight:900;font-size:21px;box-shadow:0 10px 25px rgba(0,0,0,.06)}
+.help{max-width:1060px;margin:22px auto 48px;background:linear-gradient(135deg,#f6d365,#d4a017);padding:44px 22px;border-radius:30px;text-align:center}
+.help p{color:#222}
+footer{background:#0b0b0b;color:#aaa;padding:31px;text-align:center;line-height:1.8}
+footer b{color:#fff;letter-spacing:4px}
+.float{position:fixed;right:16px;bottom:16px;background:#16a34a;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;text-decoration:none}
+</style></head><body>
 
-    <div class="hero"><div class="tag">— BHIMPUR'S TRUSTED POWER EXPERTS —</div>
-    <h1>Power You<br>Can <i>Trust.</i></h1>
-    <p>Batteries, Charging & Inverter Repair —<br>Reliable Power for Home, Vehicle & Business.</p>
-    <div class="btns"><a class="btn gold" href="tel:9424460357">📞 Call Now</a>
-    <a class="btn green" href="https://wa.me/919424460357">WhatsApp</a></div>
-    <div class="trust"><span>🛡️ Genuine Products</span><span>⏱️ Quick Service</span><span>🏅 Expert Technicians</span></div></div>
+<nav><div class="logo">MONA<span>.</span></div>
+<a class="call" href="tel:+919424460357">Call Karo</a></nav>
 
-    <div class="sec"><div class="tag" style="text-align:left">OUR SERVICES</div><h2>What We Do</h2>
-    <div class="grid">
-    <div class="card"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80"><div><b>Battery Charging</b><p>Fast, safe & reliable charging for all types of batteries.</p><a href="https://wa.me/919424460357">Learn More &gt;</a></div></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80"><div><b>Inverter Repair</b><p>Expert repair & maintenance for all brands.</p><a href="https://wa.me/919524460357">Learn More &gt;</a></div></div>
-    </div></div>
+<div class="hero"><div>
+<div class="tag">BATTERY - INVERTER - SERVICE</div>
+<h1>Power You<br><span>Can Trust.</span></h1>
+<p>Car, Bike aur Inverter ke liye sahi battery, sahi service aur sahi daam. Pehle checking, fir kaam.</p>
+<a class="btn black" href="tel:+919424460357">Call Karo</a>
+<a class="btn green" href="https://wa.me/919424460357?text=Mujhe%20service%20chahiye">WhatsApp Karo</a>
+</div>
+<div class="batterybox"><small>MONA BATTERY</small>
+<div class="battery"><b>12V POWER</b></div>
+<small>CAR - BIKE - INVERTER</small></div></div>
 
-    <div class="sec" style="text-align:center"><div class="tag">WE DEAL IN</div><h2>Top Battery Brands</h2>
-    <div class="brands"><div class="brand"><span>Exide</span></div><div class="brand">TATA</div><div class="brand">AMARON</div>
-    <div class="brand">SUBITO</div><div class="brand">TERBOTEK</div><div class="brand">ALL TYPES</div></div>
-    <p class="also">Rate janne ke liye call ya WhatsApp kare<br>⏰ 8:00 AM to 7:00 PM, All Days</p></div>
+<div class="section"><div class="tag">OUR SERVICES</div>
+<h2>What <span>We Do</span></h2><div class="grid">
+<div class="card"><div class="num">01</div><h3>Battery Charging</h3>
+<p>Car, Bike aur Inverter battery ki proper charging aur full checking.</p>
+<a class="learn" href="https://wa.me/919424460357?text=Mujhe%20Battery%20Charging%20karwani%20hai">Learn More</a></div>
+<div class="card"><div class="num">02</div><h3>Inverter Repair</h3>
+<p>Inverter band hai ya backup nahi de raha? Repair yahi hogi, sahi daam me.</p>
+<a class="learn" href="https://wa.me/919424460357?text=Mujhe%20Inverter%20Repair%20karwana%20hai">Learn More</a></div>
+</div></div>
 
-    <div class="help"><div><b>Need Power Help?</b><br><small>Talk to our experts today.</small></div>
-    <a href="tel:9424460357">📞 Call Now</a></div>
-    <div class="nav"><b>⌂ Home</b><span>Services</span><span>Brands</span><span>Contact</span></div>
-    </body></html>'''
-if __name__=='__main__':app.run(host='0.0.0.0',port=5000)
+<div class="section"><div class="tag">TRUSTED BRANDS</div>
+<h2>Brand Jo <span>Bharosa Hai</span></h2>
+<div class="brands"><div class="brand">EXIDE</div><div class="brand">AMARON</div>
+<div class="brand">LUMINOUS</div><div class="brand">MICROTEK</div></div></div>
+
+<div class="help"><h2>Need Power Help?</h2>
+<p><b>Battery down hai ya inverter band hai? Abhi baat karo.</b></p>
+<a class="btn black" href="tel:+919424460357">9424460357</a>
+<a class="btn green" href="https://wa.me/919424460357">WhatsApp Karo</a></div>
+
+<footer><b>MONA BATTERY</b><br>Power You Can Trust<br>9424460357</footer>
+<a class="float" href="https://wa.me/919424460357">💬</a>
+</body></html>"""
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=10000)
